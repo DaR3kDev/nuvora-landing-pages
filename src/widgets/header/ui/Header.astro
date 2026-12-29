@@ -1,0 +1,88 @@
+---
+import { Image } from 'astro:assets';
+import { logo } from '@/shared/ui/logo';
+import { links } from '@/shared/config';
+import { Icon } from '@/shared/ui/icon';
+
+/** Sobre el paisaje de la portada, en vez de ocupar su propia franja. */
+type Props = { floating?: boolean };
+const { floating } = Astro.props;
+
+const sections = [
+	{ href: '/#como-funciona', label: 'Cómo funciona' },
+	{ href: '/#salario', label: 'Salario' },
+	{ href: '/#funciones', label: 'Funciones' },
+	{ href: '/#privacidad', label: 'Privacidad' },
+	{ href: '/noticias', label: 'Noticias' },
+];
+const here = Astro.url.pathname.replace(/\/$/, '');
+const current = (href: string) => (href === here ? 'page' : undefined);
+---
+
+<header class:list={['top-0 z-10', floating ? 'fixed inset-x-0 pt-3' : 'sticky bg-background']}>
+	<div class:list={['wrap flex items-center gap-2', floating ? 'h-15 rounded-2xl border border-border bg-background pr-2.5 pl-4' : 'h-18']}>
+		<a class="mr-auto flex min-h-11 items-center gap-2.5 font-display text-xl font-semibold sm:gap-3" href="/">
+			<Image class="rounded-[28%]" src={logo} alt="" width={32} height={32} densities={[1, 2]} loading="eager" />
+			<span class="max-[23rem]:android:sr-only">Nuvora</span>
+		</a>
+		<nav class="mr-2 hidden md:flex" aria-label="Secciones">
+			{
+				sections.map(({ href, label }) => (
+					<a
+						class="rounded-xl px-3 py-2 text-muted-foreground decoration-primary decoration-2 underline-offset-8 transition-colors duration-150 hover:text-foreground aria-[current]:text-foreground aria-[current]:underline"
+						href={href}
+						aria-current={current(href)}
+					>
+						{label}
+					</a>
+				))
+			}
+		</nav>
+		<a class="button min-h-10 gap-1 bg-secondary px-3 text-body whitespace-nowrap android:hidden sm:px-4" href={links.web} aria-label="Abrir Nuvora">Abrir<span class="max-[23rem]:hidden">Nuvora</span></a>
+		<a class="button min-h-10 bg-foreground px-3 text-body text-background not-android:hidden sm:px-4" href={links.apk} aria-label="Descargar Nuvora para Android">Descargar</a>
+		<details class:list={['menu relative md:hidden', !floating && '-mr-3']}>
+			<summary class="grid size-12 place-items-center rounded-full" aria-label="Menú">
+				<Icon name="menu" />
+			</summary>
+			<nav class="card absolute top-14 right-0 grid w-60 border border-border p-2" aria-label="Secciones">
+				{sections.map(({ href, label }) => <a class="rounded-xl p-3 hover:bg-secondary aria-[current]:font-semibold" href={href} aria-current={current(href)}>{label}</a>)}
+			</nav>
+		</details>
+	</div>
+</header>
+
+<script>
+	import { onPage } from '@/shared/lib/on-page';
+
+	const find = () => document.querySelector<HTMLDetailsElement>('.menu');
+	document.addEventListener('click', ({ target }) => {
+		const menu = find();
+		if (!(target instanceof Element) || !menu) return;
+		if (!menu.contains(target) || target.closest('.menu a')) menu.open = false;
+	});
+	document.addEventListener('keydown', ({ key }) => {
+		const menu = find();
+		if (key !== 'Escape' || !menu?.open) return;
+		menu.open = false;
+		menu.querySelector('summary')?.focus();
+	});
+
+	// En la portada, el menú marca la parte que se está leyendo.
+	onPage(() => {
+		const parts = new Map<Element, HTMLAnchorElement[]>();
+		for (const link of document.querySelectorAll<HTMLAnchorElement>('header nav a')) {
+			if (link.ariaCurrent) continue;
+			const part = document.getElementById(link.hash.slice(1) || link.pathname.slice(1));
+			if (part) parts.set(part, [...(parts.get(part) ?? []), link]);
+		}
+		const reading = new IntersectionObserver(
+			(entries) => {
+				for (const { target, isIntersecting } of entries)
+					for (const link of parts.get(target) ?? []) link.ariaCurrent = isIntersecting ? 'true' : null;
+			},
+			{ rootMargin: '-40% 0px -60%' },
+		);
+		for (const part of parts.keys()) reading.observe(part);
+		return () => reading.disconnect();
+	});
+</script>

@@ -1,0 +1,43 @@
+---
+import { links } from '@/shared/config';
+import { Icon } from '@/shared/ui/icon';
+
+const pages = [
+	{ href: '/guia', label: 'Guía de uso' },
+	{ href: '/noticias', label: 'Noticias' },
+	{ href: '/#instalar', label: 'Instalar' },
+];
+const profiles = [
+	{ href: links.github, label: 'GitHub', icon: 'github' },
+	{ href: links.linkedin, label: 'LinkedIn', icon: 'linkedin' },
+] as const;
+const link = 'inline-flex min-h-11 items-center gap-2 underline-offset-4 hover:underline';
+---
+
+<footer class="relative border-t border-border bg-background py-8">
+	<div class="wrap">
+		<div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-b border-border pb-6">
+			<div class="max-w-[520px]">
+				<h2 class="text-label font-semibold">El código de Nuvora es abierto</h2>
+				<p class="mt-1 text-muted-foreground">
+					Puedes mirarlo, avisar de un error o proponer un cambio. Tiene licencia MIT.
+				</p>
+			</div>
+			<div class="flex flex-wrap gap-3">
+				<a class="button bg-foreground text-background" href={links.code}><Icon name="github" size={20} /> Ver el código</a>
+				<a class="button bg-secondary" href={links.issues}>Colaborar</a>
+			</div>
+		</div>
+		<div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 pt-4">
+			<nav class="flex flex-wrap gap-x-6" aria-label="Más sobre Nuvora">
+				{pages.map(({ href, label }) => <a class={link} href={href}>{label}</a>)}
+			</nav>
+			<div class="flex flex-wrap items-center gap-x-6">
+				<p class="text-muted-foreground">Hecho por Kevin Villegas Pérez</p>
+				{profiles.map(({ href, label, icon }) => (
+					<a class={link} href={href} rel="me"><Icon name={icon} size={20} /> {label}</a>
+				))}
+			</div>
+		</div>
+	</div>
+</footer>

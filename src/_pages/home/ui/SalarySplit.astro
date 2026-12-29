@@ -1,0 +1,18 @@
+---
+import SalaryTool from './SalaryTool';
+---
+
+<section class="section wrap grid items-center gap-x-20 gap-y-10 md:grid-cols-2" id="salario">
+	<div class="grid gap-3" data-enter>
+		<h2 class="section-title">Reparte tu salario antes de que se vaya</h2>
+		<p class="lead">
+			Empieza con una regla conocida o crea hasta diez partes con tus nombres y porcentajes. Al
+			anotar un gasto, Nuvora te dice cuánto queda en su parte.
+		</p>
+		<p class="text-muted-foreground">
+			Pruébalo con tu salario. Es un cálculo y no sale de esta página. Para apartar el dinero de
+			verdad están las cajitas.
+		</p>
+	</div>
+	<div class="min-w-0" data-enter><SalaryTool client:visible /></div>
+</section>

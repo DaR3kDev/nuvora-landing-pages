@@ -1,0 +1,72 @@
+---
+import { Image } from 'astro:assets';
+import fox from './images/fox.png';
+import { logo } from '@/shared/ui/logo';
+import { formatMoney } from '@/shared/lib/money';
+import { toneOf } from '../lib/tones';
+import { Icon } from '@/shared/ui/icon';
+
+// El Inicio de la app, con las mismas cifras de sus capturas.
+const free = 2_324_150;
+const pockets = [
+	{ name: 'Navidad', balance: 450_000, tone: 72 },
+	{ name: 'Emergencias', balance: 360_000, tone: 56 },
+	{ name: 'Moto', balance: 270_000, tone: 42 },
+	{ name: 'Regalos', balance: 180_000, tone: 32 },
+	{ name: 'Viaje a Cartagena', balance: 90_000, tone: 24 },
+];
+const total = pockets.reduce((sum, { balance }) => sum + balance, free);
+const flow = [
+	{ label: 'Entró', value: 3_200_000 },
+	{ label: 'Salió', value: 2_075_850 },
+];
+---
+
+<div
+	class="w-full max-w-[352px] rounded-[44px] bg-[#1a1820] p-2 shadow-[0_16px_40px_rgb(26_24_32/0.24)]"
+	role="img"
+	aria-label={`El Inicio de Nuvora: ${formatMoney(free)} libres para gastar y el resto apartado en cinco cajitas`}
+>
+	<div class="rounded-[36px] bg-background px-4 pt-6 pb-10" aria-hidden="true">
+		<div class="flex items-center gap-3 text-[22px] font-semibold">
+			<Image class="rounded-[28%]" src={logo} alt="" width={30} height={30} densities={[1, 2]} loading="eager" />
+			Nuvora
+			<Image class="ml-auto rounded-full" src={fox} alt="" width={34} height={34} densities={[1, 2]} loading="eager" />
+		</div>
+		<div class="mt-8 flex items-center gap-3 text-muted-foreground">
+			Libre para gastar <Icon name="info" size={18} />
+			<Icon name="eye" size={20} class="ml-auto" />
+		</div>
+		<p class="mt-2 mb-3 text-[42px]/[52px] font-semibold tabular-nums" data-count>{formatMoney(free)}</p>
+		<div class="card">
+			<div class="once stretch mb-2 flex h-8 gap-1">
+				<span class="rounded-lg bg-primary" style={`flex: ${free}`}></span>
+				{pockets.map(({ balance, tone }) => <span class="rounded-lg" style={`flex: ${balance}; ${toneOf(tone)}`} />)}
+			</div>
+			{
+				pockets.map(({ name, balance, tone }) => (
+					<div class="flex min-h-10 items-center gap-3">
+						<i class="size-3 rounded-sm" style={toneOf(tone)} />
+						{name}
+						<span class="amount ml-auto">{formatMoney(balance)}</span>
+					</div>
+				))
+			}
+			<div class="flex min-h-10 items-center justify-between text-muted-foreground tabular-nums">
+				<span>Total en tus cuentas</span><span>{formatMoney(total)}</span>
+			</div>
+		</div>
+		<p class="mt-8 text-lg font-semibold">Diciembre 2026</p>
+		<div class="mt-3 mb-2 grid grid-cols-2">
+			{
+				flow.map(({ label, value }) => (
+					<div>
+						<p class="text-sm text-muted-foreground">{label}</p>
+						<p class="amount text-lg">{formatMoney(value)}</p>
+					</div>
+				))
+			}
+		</div>
+		<p class="text-sm text-muted-foreground">Entraron {formatMoney(1_124_150)} más de lo que salió</p>
+	</div>
+</div>

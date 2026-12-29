@@ -1,0 +1,410 @@
+---
+import { links } from '@/shared/config';
+import { formatMoney } from '@/shared/lib/money';
+import { AndroidVersion, type Release } from '@/entities/release';
+import { Icon } from '@/shared/ui/icon';
+import tall from './images/scene/tall.webp';
+import wide from './images/scene/wide.webp';
+
+type Props = { releases: Release[] };
+const { releases } = Astro.props;
+
+// La misma historia que cuenta la bienvenida de la app, con las mismas cifras.
+const start = 1_000_000;
+const groceries = 120_000;
+const setAside = 300_000;
+const goal = 500_000;
+const limit = 200_000;
+const left = start - groceries;
+const free = left - setAside;
+
+type Step = {
+	title: string;
+	detail: string;
+	lines: { label: string; value: number; icon?: 'cart'; sum?: boolean }[];
+	/** Una barra, con lo que dice debajo. */
+	bar?: { percent: number; note: string };
+};
+
+// Cada paso ocurre en una parada del conejo: ../world/timeline.ts.
+const steps: Step[] = [
+	{
+		title: 'Escribes lo que tienes',
+		detail: 'Agregas tus cuentas, como el banco o el efectivo, con lo que tienen hoy. Nuvora hace las sumas y no mueve tu dinero.',
+		lines: [{ label: 'Rosa tiene en su banco', value: start }],
+	},
+	{
+		title: 'Anotas lo que gastas',
+		detail: 'Rosa hizo mercado. Tocó el botón +, escribió cuánto pagó y Nuvora hizo la resta.',
+		lines: [
+			{ label: 'Mercado', value: -groceries, icon: 'cart' },
+			{ label: 'Le quedan', value: left },
+		],
+	},
+	{
+		title: 'Guardas para lo importante',
+		detail: 'Quiere visitar a su hermana. Aparta en una cajita, como en un sobre con nombre. El dinero sigue en su banco.',
+		lines: [{ label: 'Cajita del viaje', value: setAside }],
+		bar: { percent: (setAside / goal) * 100, note: `El pasaje cuesta ${formatMoney(goal)}` },
+	},
+	{
+		title: 'Te avisa antes de pasarte',
+		detail: 'Rosa decidió cuánto gastar en mercado al mes, y Nuvora le dice cuánto le queda.',
+		lines: [{ label: 'Para mercado este mes', value: limit }],
+		bar: { percent: (groceries / limit) * 100, note: `Le quedan ${formatMoney(limit - groceries)}` },
+	},
+	{
+		title: 'Y sabes cuánto puedes gastar',
+		detail: 'Rosa puede gastar esto sin tocar lo del viaje. Es el número grande que verás al abrir Nuvora.',
+		lines: [
+			{ label: 'Tenía', value: start },
+			{ label: 'Gastó en mercado', value: -groceries },
+			{ label: 'Guardó para el viaje', value: -setAside },
+			{ label: 'Libre para gastar', value: free, sum: true },
+		],
+	},
+];
+---
+
+<div class="stage" aria-hidden="true">
+	<picture>
+		<source media="(min-aspect-ratio: 17/20) and (min-width: 35rem)" srcset={wide.src} />
+		<img class="absolute inset-0 size-full object-cover" src={tall.src} alt="" fetchpriority="high" />
+	</picture>
+</div>
+
+<section class="dusk h-[140svh] text-white" id="inicio" data-chapter>
+	<div class="wrap sticky top-0 flex h-svh pt-[clamp(88px,14svh,128px)] side:items-center side:pt-20 side:pb-6">
+		<div class="w-full" data-part>
+		<div class="once enter [&_a]:outline-white" data-enter>
+			<h1 class="max-w-[560px] text-display side:max-w-[min(11em,50vw)] side:text-[clamp(1.75rem,min(4.9vw,9svh),4.25rem)]">
+				Mira cuánto puedes gastar sin tocar lo que guardas
+			</h1>
+			<p class="mt-4 max-w-[460px] text-lead side:max-w-[min(460px,44vw)] short:mt-3 short:text-body">
+				Nuvora lleva tus cuentas, gastos y ahorros en pesos colombianos. Es gratis y no se conecta
+				con tu banco.
+			</p>
+			<div class="mt-6 grid gap-3 sm:flex sm:flex-wrap short:mt-4">
+				<a class="button bg-white text-[#1a1820]" href={links.apk}>
+					<Icon name="android" size={20} /> Descargar para Android
+				</a>
+				<a class="button bg-[#2f1f78]" href={links.web}>Usar en el navegador</a>
+			</div>
+			<p class="mt-3 text-note short:hidden"><AndroidVersion initial={releases.slice(0, 1)} client:load /></p>
+		</div>
+		</div>
+	</div>
+</section>
+
+<div class="scroll-mt-[calc(-88px-8svh)]" id="como-funciona">
+	<h2 class="sr-only">Cómo funciona, con el mes de Rosa</h2>
+	<ol>
+		{
+			steps.map(({ title, detail, lines, bar }, index) => (
+				<li class="h-[150svh] scroll-mt-[calc(-88px-8svh)]" id={`paso-${index + 1}`} data-chapter>
+					<div
+						class="wrap sticky top-0 flex h-svh items-end pb-4 side:items-center side:pt-20 side:pb-4"
+						data-part
+					>
+						<div class="step card w-full p-5 mx-auto max-w-[560px] side:mx-0 side:w-[clamp(300px,37vw,420px)] md:p-7 short:p-4" data-enter>
+							<h3 class="text-heading short:text-xl">
+								{index + 1}. {title}
+							</h3>
+							<p class="mt-2 text-muted-foreground md:mt-3 short:mt-1 short:text-note">{detail}</p>
+							<div class="mt-4 grid gap-2 border-t border-border pt-4 md:mt-6 short:mt-2 short:gap-1 short:pt-2 short:text-note">
+								{lines.map(({ label, value, icon, sum }) => (
+									<div
+										class:list={[
+											'flex items-center gap-3',
+											sum && 'border-t border-border pt-2 text-label font-semibold short:pt-1 short:text-body',
+										]}
+									>
+										{icon && <Icon name={icon} />}
+										{label}
+										<span class="amount ml-auto" data-count>
+											{formatMoney(value)}
+										</span>
+									</div>
+								))}
+								{bar && (
+									<>
+										<div class="h-1.5 overflow-hidden rounded-full bg-secondary">
+											<span
+												class="once stretch block h-full rounded-full bg-primary"
+												style={`width: ${bar.percent}%`}
+											/>
+										</div>
+										<p class="text-muted-foreground">{bar.note}</p>
+									</>
+								)}
+							</div>
+						</div>
+					</div>
+				</li>
+			))
+		}
+	</ol>
+</div>
+
+{/* Va después de los pasos para quedar encima; lo que sigue en la página lo tapa. */}
+<div class="pointer-events-none fixed inset-x-0 top-0">
+	<div class="wrap relative">
+		<nav class="clock arriving" aria-label="Pasos del mes de Rosa">
+			<div class="sky flex items-center gap-3" aria-hidden="true" hidden>
+				<svg viewBox="0 0 48 28" class="arc w-12" fill="none">
+					<path d="M4 24a20 20 0 0 1 40 0" stroke="var(--color-border)" stroke-width="2" stroke-linecap="round"></path>
+					<circle class="sun" r="4.5"></circle>
+				</svg>
+				<p class="min-w-19 text-note/4.5"><b class="season block font-semibold"></b><span class="hour text-muted-foreground tabular-nums"></span></p>
+			</div>
+			<ol class="grid grid-cols-5">
+				{
+					steps.map(({ title }, index) => (
+						<li>
+							<a class="dot" href={`#paso-${index + 1}`} aria-label={`Paso ${index + 1}: ${title}`} title={title} />
+						</li>
+					))
+				}
+			</ol>
+		</nav>
+	</div>
+</div>
+
+<script>
+	import type Lenis from 'lenis';
+	import { onPage } from '@/shared/lib/on-page';
+
+	const format = new Intl.DateTimeFormat('es-CO', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' });
+	const moves = document.documentElement.classList.contains('motion');
+	const saves = !!(navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
+
+	// El paisaje se prepara una vez, cuando la página ya se ve, y se guarda para la próxima visita.
+	type Stage = Awaited<ReturnType<typeof import('../world/stage').openStage>>;
+	let opening: Promise<Stage> | undefined;
+	const open = async () => {
+		await new Promise<unknown>((ready) => {
+			if ('requestIdleCallback' in window) requestIdleCallback(ready, { timeout: 400 });
+			else setTimeout(ready, 60);
+		});
+		const { openStage } = await import('../world/stage');
+		return openStage(!moves);
+	};
+
+	let lenis: Lenis | undefined;
+	// Dentro de la página, los enlaces bajan suave.
+	document.addEventListener(
+		'click',
+		(event) => {
+			const link = event.target instanceof Element && event.target.closest('a');
+			if (!lenis || !link || !link.hash || link.pathname !== location.pathname) return;
+			const place = document.getElementById(link.hash.slice(1));
+			if (!place) return;
+			event.preventDefault();
+			lenis.scrollTo(place);
+			history.replaceState(history.state, '', link.hash);
+			place.focus({ preventScroll: true });
+		},
+		{ capture: true },
+	);
+
+	onPage(() => {
+		const stage = document.querySelector<HTMLElement>('.stage');
+		if (!stage) return;
+		const clock = document.querySelector<HTMLElement>('.clock')!;
+		const info = clock.querySelector<HTMLElement>('.sky')!;
+		const season = clock.querySelector('.season')!;
+		const hour = clock.querySelector('.hour')!;
+		const sun = clock.querySelector<SVGElement>('.sun')!;
+		let shown = '';
+		let left = false;
+		let leave: (() => void) | undefined;
+
+		// Cada punto es un paso, y se llega a él con un toque.
+		const dots = [...clock.querySelectorAll('.dot')];
+		const passing = new IntersectionObserver(
+			(entries) => {
+				for (const { target, isIntersecting } of entries)
+					clock.querySelector(`.dot[href="#${target.id}"]`)!.ariaCurrent = isIntersecting ? 'step' : null;
+				// En el teléfono, sobre la portada, ese lugar es del título.
+				clock.classList.toggle('arriving', !dots.some((dot) => dot.ariaCurrent) && scrollY < innerHeight);
+			},
+			{ rootMargin: '-50% 0px' },
+		);
+		for (const step of document.querySelectorAll('[id^="paso-"]')) passing.observe(step);
+
+		if (moves)
+			import('lenis').then(({ default: Smooth }) => {
+				if (!left) lenis = new Smooth({ autoRaf: true, lerp: 0.09, wheelMultiplier: 0.9 });
+			});
+
+		const back = !!opening;
+		// Con ahorro de datos queda la imagen.
+		if (!saves) opening ??= open();
+		opening
+			?.then(({ enter }) => {
+				if (left) return;
+				leave = enter({
+					box: stage,
+					chapters: [...document.querySelectorAll<HTMLElement>('[data-chapter]')],
+					clock,
+					cover: document.querySelector<HTMLElement>('[data-cover]')!,
+					onMoment(now) {
+						// De día el sol recorre el arco, y de noche la luna.
+						const day = now.hour >= 5.5 && now.hour < 18.5;
+						const part = day ? (now.hour - 5.5) / 13 : ((now.hour - 18.5 + 24) % 24) / 11;
+						sun.style.transform = `translate(${24 - Math.cos(part * Math.PI) * 20}px, ${24 - Math.sin(part * Math.PI) * 20}px)`;
+						sun.classList.toggle('night', !day);
+						const minutes = Math.round((now.hour * 60) / 10) * 10;
+						const next = `${now.season} ${minutes}`;
+						if (next === shown) return;
+						shown = next;
+						season.textContent = now.season;
+						hour.textContent = format.format(minutes * 60_000);
+					},
+				});
+				stage.classList.toggle('back', back);
+				stage.classList.add('ready');
+				info.hidden = false;
+			})
+			// Sin WebGL queda la imagen, y toda la página se lee igual.
+			.catch((error) => console.warn('No se pudo abrir el paisaje', error));
+
+		return () => {
+			left = true;
+			passing.disconnect();
+			leave?.();
+			lenis?.destroy();
+			lenis = undefined;
+		};
+	});
+</script>
+
+<style>
+	.stage {
+		position: fixed;
+		inset: 0;
+		z-index: -1;
+		height: 100lvh;
+		background: linear-gradient(#4a2aa8 20%, #a56cc0 55%, #f5a9bf 75%, #7fc48d 75%);
+	}
+
+	/* Oscurece el lado del título, para leerlo sobre cualquier paisaje. */
+	.dusk {
+		background: linear-gradient(100deg, rgb(47 31 120 / 0.82), rgb(47 31 120 / 0.55) 34%, transparent 62%);
+		mask-image: linear-gradient(#000 60%, transparent);
+
+		@media not ((min-aspect-ratio: 17/20) and (min-width: 35rem)) {
+			background: linear-gradient(rgb(47 31 120 / 0.8) 40svh, transparent 72svh);
+		}
+	}
+
+	/* El lienzo lo crea stage.ts, y mientras llega se ve esta imagen del mismo paisaje. */
+	.stage :global(canvas) {
+		width: 100%;
+		height: 100%;
+		position: absolute;
+		inset: 0;
+		opacity: 0;
+		transition: opacity 220ms linear;
+	}
+
+	.ready :global(canvas) {
+		opacity: 1;
+	}
+
+	/* Al volver ya está listo: entra sin fundido. */
+	.back :global(canvas) {
+		transition: none;
+	}
+
+	.clock {
+		position: absolute;
+		top: 88px;
+		right: 0;
+		padding: 12px 16px 4px;
+		border-radius: 16px;
+		background: var(--color-popover);
+		pointer-events: auto;
+
+		/* Donde falta alto va en una sola fila. */
+		@media (max-height: 32rem), not ((min-aspect-ratio: 17/20) and (min-width: 35rem)) {
+			top: 80px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+			padding: 4px 16px;
+
+			.arc {
+				display: none;
+			}
+
+			p {
+				display: flex;
+				gap: 8px;
+				white-space: nowrap;
+			}
+
+			.hour {
+				@media (max-width: 22rem) {
+					display: none;
+				}
+			}
+
+			ol {
+				width: 140px;
+			}
+		}
+
+		transition:
+			opacity 300ms,
+			visibility 300ms;
+
+		/* En el teléfono ese lugar es del título. */
+		@media not ((min-aspect-ratio: 17/20) and (min-width: 35rem)) {
+			left: 0;
+
+			&.arriving {
+				visibility: hidden;
+				opacity: 0;
+			}
+		}
+	}
+
+	.sky[hidden] {
+		display: none;
+	}
+
+	.dot {
+		display: grid;
+		height: 32px;
+		place-items: center;
+
+		&::before {
+			width: 8px;
+			height: 8px;
+			border-radius: 4px;
+			background: color-mix(in srgb, var(--color-muted-foreground) 60%, var(--color-popover));
+			content: '';
+			transition: background-color 150ms;
+		}
+
+		&:hover::before {
+			background: var(--color-foreground);
+		}
+
+		&[aria-current]::before {
+			width: 20px;
+			background: var(--color-primary);
+		}
+	}
+
+	.sun {
+		fill: #e9973f;
+		transition: fill 400ms;
+
+		&.night {
+			fill: #8b8fd8;
+		}
+	}
+</style>
