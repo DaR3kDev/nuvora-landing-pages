@@ -45,21 +45,21 @@
 @custom-variant side (@media (min-aspect-ratio: 17/20) and (min-width: 35rem));
 /* La clase la pone el layout, antes de pintar. */
 @custom-variant android (.android &);
+@custom-variant dark ([data-theme="dark"] &);
 /* Un teléfono acostado. */
 @custom-variant short (@media (max-height: 32rem));
 
-/* Sigue el tema del dispositivo, como la app. */
-@media (prefers-color-scheme: dark) {
-	:root {
-		--color-background: #121214;
-		--color-foreground: #efeef2;
-		--color-popover: #1c1c20;
-		--color-primary: #b99fff;
-		--color-secondary: #2a2a2f;
-		--color-selected: #44444c;
-		--color-muted-foreground: #a5a2ad;
-		--color-border: #38383f;
-	}
+/* El layout pone el tema antes de pintar: el del dispositivo, o el que cada quien elija. */
+:root[data-theme="dark"] {
+	color-scheme: dark;
+	--color-background: #121214;
+	--color-foreground: #efeef2;
+	--color-popover: #1c1c20;
+	--color-primary: #b99fff;
+	--color-secondary: #2a2a2f;
+	--color-selected: #44444c;
+	--color-muted-foreground: #a5a2ad;
+	--color-border: #38383f;
 }
 
 @layer base {
@@ -69,7 +69,7 @@
 	}
 
 	html {
-		color-scheme: light dark;
+		color-scheme: light;
 		scroll-behavior: smooth;
 		scroll-padding-top: 88px;
 	}

@@ -38,6 +38,11 @@ const current = (href: string) => (href === here ? 'page' : undefined);
 				))
 			}
 		</nav>
+		{/* Lo que hace al tocarlo está en src/app/layouts/Layout.astro. */}
+		<button class="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-muted-foreground transition-colors duration-150 hover:text-foreground" type="button" data-theme-toggle aria-label="Cambiar entre modo claro y oscuro" title="Modo claro u oscuro">
+			<Icon class="dark:hidden" name="moon" size={22} />
+			<Icon class="not-dark:hidden" name="sun" size={22} />
+		</button>
 		<a class="button min-h-10 gap-1 bg-secondary px-3 text-body whitespace-nowrap android:hidden sm:px-4" href={links.web} aria-label="Abrir Nuvora">Abrir<span class="max-[23rem]:hidden">Nuvora</span></a>
 		<a class="button min-h-10 bg-foreground px-3 text-body text-background not-android:hidden sm:px-4" href={links.apk} aria-label="Descargar Nuvora para Android">Descargar</a>
 		<details class:list={['menu relative md:hidden', !floating && '-mr-3']}>
