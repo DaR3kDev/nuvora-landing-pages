@@ -1,0 +1,6 @@
+---
+import { releasesAtBuild } from '@/entities/release/index.server';
+import NewsFeed from './NewsFeed';
+---
+
+<NewsFeed initial={await releasesAtBuild()} client:load />

@@ -1,46 +1,39 @@
-# Astro Starter Kit: Basics
+# Nuvora, la web
+
+La página de [Nuvora](https://nuvora.expo.app): qué hace, cómo se instala y qué trae cada versión.
+Usa Astro, Preact, Tailwind y three.js.
 
 ```sh
-bun create astro@latest -- --template basics
+bun install
+bun dev        # http://localhost:4321
+bun run build  # sale en dist/
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Estructura
 
-## 🚀 Project Structure
+Sigue [Feature-Sliced Design](https://feature-sliced.design/). Cada capa solo importa de las que
+tiene debajo:
 
-Inside of your Astro project, you'll see the following folders and files:
+| Carpeta | Qué lleva |
+| :-- | :-- |
+| `src/pages` | Solo las rutas de Astro. Cada una junta un layout y una página. |
+| `src/app` | Layouts, estilos globales y el movimiento de toda la web. |
+| `src/_pages` | Las páginas: `home`, `guide` y `news`, con todo lo que solo usa cada una. Lleva `_` porque Astro reserva `src/pages` para las rutas. |
+| `src/widgets` | Bloques que se repiten entre páginas: `header` y `footer`. |
+| `src/entities` | `release`: las versiones publicadas de la app. |
+| `src/shared` | Iconos, logo, dinero, cifras que cuentan y enlaces. |
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+- Desde fuera, una carpeta se importa por su `index.ts`: `@/entities/release`.
+- Dentro de la misma carpeta, las importaciones son relativas.
+- `index.server.ts` es solo para compilar, y no llega al navegador.
+- Lo que usa una sola página se queda en ella. Baja de capa cuando otra lo necesite, y `features`
+  se crea cuando una acción se repita entre páginas.
+
+## Paisaje
+
+Los modelos salen de `blender/nuvora.py`, con Blender 5.3:
+
+```sh
+blender --background --factory-startup --python blender/nuvora.py
+bun run models  # los comprime para la web
 ```
-
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `bun install`             | Installs dependencies                            |
-| `bun dev`             | Starts local dev server at `localhost:4321`      |
-| `bun build`           | Build your production site to `./dist/`          |
-| `bun preview`         | Preview your build locally, before deploying     |
-| `bun astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `bun astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).

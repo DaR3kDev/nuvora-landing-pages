@@ -1,0 +1,59 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+
+type Props = { title: string; description: string };
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es-CO">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/png" href="/icon-192.png" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<meta name="theme-color" content="#f5f4f7" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)" />
+		<meta name="description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="es_CO" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<title>{title}</title>
+		<ClientRouter fallback="swap" />
+		{/* Sin esta clase nada se mueve ni se esconde: tampoco si el dispositivo reduce el movimiento. */}
+		<script is:inline>
+			if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+				document.documentElement.classList.add('motion');
+			if (/Android/.test(navigator.userAgent)) document.documentElement.classList.add('android');
+			// Cambia de página directo: el fundido del navegador espera una foto de la anterior, y se siente pegado.
+			Object.defineProperty(document, 'startViewTransition', { value: undefined });
+			// Al cambiar de página sin recargar, las clases siguen.
+			document.addEventListener('astro:before-swap', ({ newDocument, to, navigationType }) => {
+				// Llega directo a la sección, sin deslizarse desde arriba. Al volver atrás manda el lugar donde estaba.
+				if (to.hash && navigationType !== 'traverse')
+					document.addEventListener(
+						'astro:after-swap',
+						() => document.getElementById(decodeURIComponent(to.hash.slice(1)))?.scrollIntoView({ behavior: 'instant' }),
+						{ once: true },
+					);
+				newDocument.documentElement.classList.add('moved');
+				for (const name of ['motion', 'android'])
+					newDocument.documentElement.classList.toggle(name, document.documentElement.classList.contains(name));
+			});
+		</script>
+	</head>
+	<body>
+		<a
+			class="button fixed top-3 left-3 z-20 -translate-y-20 bg-foreground text-background focus:translate-y-0"
+			href="#contenido"
+		>
+			Saltar al contenido
+		</a>
+		<slot />
+		<script>
+			import '../motion';
+		</script>
+	</body>
+</html>

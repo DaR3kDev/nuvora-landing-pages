@@ -1,0 +1,74 @@
+/*
+ * Todo depende de `.motion`, que solo está si el dispositivo no reduce el movimiento.
+ * `.once` espera en pausa hasta que su parte de la página se ve (`.seen`).
+ */
+.motion .once,
+.motion [data-enter] {
+	animation: rise-in 700ms var(--ease-soft) both paused;
+}
+
+.motion .seen .once,
+.motion [data-enter].seen {
+	animation-play-state: running;
+}
+
+/* Al cambiar de página todo es corto: quien vuelve ya vio la entrada. */
+.motion.moved .once,
+.motion.moved [data-enter] {
+	animation-duration: 200ms;
+	animation-delay: 0ms;
+}
+
+/* Los pasos del viaje entran y salen con la cámara: src/_pages/home/world/stage.ts. */
+.motion .step {
+	animation: none;
+}
+
+/* Los que llegan juntos entran uno tras otro. */
+.motion [data-enter]:nth-child(2n) {
+	animation-delay: 80ms;
+}
+
+.motion [data-enter]:nth-child(3n) {
+	animation-delay: 160ms;
+}
+
+.motion .enter {
+	animation-delay: 150ms;
+}
+
+.motion .stretch {
+	transform-origin: left;
+	animation-name: grow;
+	animation-duration: 1200ms;
+	animation-delay: 300ms;
+}
+
+@keyframes rise-in {
+	from {
+		opacity: 0;
+		transform: translateY(24px);
+	}
+}
+
+@keyframes grow {
+	from {
+		transform: scaleX(0);
+	}
+}
+
+@media print {
+	.motion .once,
+	.motion [data-enter] {
+		animation: none;
+	}
+}
+
+/* La versión que llega con la página abierta. */
+.motion .fresh {
+	animation: rise-in 700ms var(--ease-soft);
+}
+
+.motion [open] > .answer {
+	animation: rise-in 300ms var(--ease-soft);
+}
