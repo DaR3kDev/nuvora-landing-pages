@@ -9,9 +9,23 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "models": "node blender/pack.mjs"
   },
   "dependencies": {
-    "astro": "^7.5.5"
+    "@astrojs/preact": "^6.1.7",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.5",
+    "lenis": "^1.3.32",
+    "preact": "^11.3.0",
+    "tailwindcss": "^4.3.5",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "4",
+    "@gltf-transform/extensions": "4",
+    "@gltf-transform/functions": "4",
+    "@types/three": "^0.188.0",
+    "meshoptimizer": "^1.3.0"
   }
 }

@@ -1,0 +1,50 @@
+---
+import { links } from '@/shared/config';
+import { AndroidVersion, type Release } from '@/entities/release';
+import { Icon, type IconName } from '@/shared/ui/icon';
+
+type Props = { releases: Release[] };
+const { releases } = Astro.props;
+
+type Way = { icon: IconName; title: string; detail: string; href: string; action: string };
+const ways: Way[] = [
+	{ icon: 'android', title: 'Android', detail: 'Descarga el APK y ábrelo en tu teléfono.', href: links.apk, action: 'Descargar' },
+	{ icon: 'world', title: 'Navegador', detail: 'Nada que instalar, y siempre es la última versión.', href: links.web, action: 'Abrir' },
+	{ icon: 'share', title: 'iPhone', detail: 'Ábrela en Safari y pulsa Compartir › Agregar a inicio.', href: links.web, action: 'Abrir' },
+];
+---
+
+<section class="wrap relative flex min-h-[150svh] flex-col justify-end pt-[62svh] pb-10 side:justify-center side:pt-24" id="instalar" data-chapter>
+	<div class="card mx-auto w-full max-w-[560px] p-5 side:mx-0 side:w-[clamp(320px,46vw,500px)] md:p-7" data-enter>
+		<h2 class="section-title">Empieza con lo que tienes hoy</h2>
+		<p class="lead mt-3">Crea tu usuario, agrega tus cuentas y pulsa + para anotar el primer gasto.</p>
+	<ul class="mt-4 divide-y divide-border">
+		{
+			ways.map(({ icon, title, detail, href, action }, index) => (
+				<li class="flex flex-wrap items-center gap-4 py-5 sm:flex-nowrap">
+					<Icon name={icon} class="text-muted-foreground" />
+					<div class="min-w-0 flex-1">
+						<h3 class="text-label">{title}</h3>
+						<p class="text-muted-foreground">{detail}</p>
+						{index === 0 && (
+							<p class="mt-1 text-note">
+								<AndroidVersion initial={releases.slice(0, 1)} client:visible />
+							</p>
+						)}
+					</div>
+					<a
+						class:list={[
+							'button w-full min-w-30 sm:w-auto',
+							index ? 'bg-secondary' : 'bg-foreground text-background',
+						]}
+						href={href}
+						aria-label={`${action} Nuvora: ${title}`}
+					>
+						{action}
+					</a>
+				</li>
+			))
+		}
+	</ul>
+	</div>
+</section>

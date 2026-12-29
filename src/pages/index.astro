@@ -1,11 +1,11 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import { HomePage } from '@/_pages/home';
+import Layout from '@/app/layouts/Layout.astro';
 ---
 
-<Layout>
-	<Welcome />
+<Layout
+	title="Nuvora: tus cuentas, gastos y ahorros en pesos colombianos"
+	description="Mira cuánto tienes, en qué se va y cuánto puedes gastar sin tocar lo que guardas. Gratis, en Android y en el navegador, y sin conectarse con tu banco."
+>
+	<HomePage />
 </Layout>

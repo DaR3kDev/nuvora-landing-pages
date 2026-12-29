@@ -1,0 +1,26 @@
+---
+import { releasesAtBuild } from '@/entities/release/index.server';
+import { Footer } from '@/widgets/footer';
+import { Header } from '@/widgets/header';
+import Features from './Features.astro';
+import Install from './Install.astro';
+import Journey from './Journey.astro';
+import News from './News.astro';
+import Privacy from './Privacy.astro';
+import SalarySplit from './SalarySplit.astro';
+
+const releases = await releasesAtBuild();
+---
+
+<Header floating />
+<main id="contenido" tabindex="-1" class="outline-none">
+	<Journey releases={releases} />
+	<div class="relative rounded-4xl bg-background" data-cover>
+		<SalarySplit />
+		<Features />
+		<News releases={releases} />
+		<Privacy />
+	</div>
+	<Install releases={releases} />
+</main>
+<Footer />
