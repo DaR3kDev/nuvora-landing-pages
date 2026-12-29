@@ -1,0 +1,63 @@
+---
+import type { IconName } from '../lib/icons';
+import Icon from './Icon.astro';
+
+const points: { icon: IconName; title: string; detail: string }[] = [
+	{ icon: 'lock', title: 'Sin correo y sin banco', detail: 'Entras con un usuario y una contraseña. Nuvora nunca pide los datos de tu banco.' },
+	{ icon: 'fingerprint', title: 'Bloqueo con huella, rostro o PIN', detail: 'En Android. Ni la huella ni el PIN salen del teléfono.' },
+	{ icon: 'eyeOff', title: 'Valores ocultos', detail: 'Escóndelos con un toque cuando haya alguien cerca.' },
+	{ icon: 'download', title: 'Tus datos son tuyos', detail: 'Descarga todos tus movimientos para Excel, o elimina tu cuenta con todo lo que registraste.' },
+];
+
+const questions = [
+	{ q: '¿Cuánto cuesta?', a: 'Nada. Nuvora es gratis y su código es abierto, con licencia MIT.' },
+	{ q: '¿Por qué Android me pide permiso para instalarla?', a: 'Porque todavía no está en Google Play. Después, la app avisa cuando sale una versión y la instala ella misma cuando lo confirmas.' },
+	{ q: '¿Funciona en iPhone?', a: 'Sí, en Safari. Con Compartir › Agregar a inicio queda con su icono. Ahí no tiene recordatorios, widgets, bloqueo ni registro sin conexión.' },
+	{ q: '¿Qué pasa si olvido la contraseña?', a: 'Al crear tu cuenta recibes un código de recuperación. Guárdalo: sin la contraseña ni el código no hay forma de entrar.' },
+	{ q: '¿Puedo usarla en el teléfono y en el computador?', a: 'Sí. La misma cuenta funciona en los dos, y desde Perfil ves dónde está abierta y puedes cerrarla.' },
+];
+---
+
+<section class="section wrap grid gap-x-20 gap-y-8 md:grid-cols-[1fr_1.3fr]" id="privacidad">
+	<div class="grid content-start gap-3" data-enter>
+		<h2 class="section-title">Tus cuentas las ves tú</h2>
+		<p class="lead">
+			Todo pasa por un servidor que solo te entrega lo tuyo. En la guía puedes leer
+			<a class="text-foreground underline underline-offset-4" href="/guia#bloqueo-de-la-app">cómo funciona el bloqueo</a>.
+		</p>
+	</div>
+	<ul class="grid gap-7">
+		{
+			points.map(({ icon, title, detail }) => (
+				<li class="flex gap-4" data-enter>
+					<Icon name={icon} class="text-muted-foreground" />
+					<div>
+						<h3 class="text-lg/6">{title}</h3>
+						<p class="text-muted-foreground">{detail}</p>
+					</div>
+				</li>
+			))
+		}
+	</ul>
+</section>
+
+<section class="wrap grid gap-x-20 gap-y-8 pb-[clamp(56px,8vw,96px)] md:grid-cols-[1fr_1.3fr]" id="preguntas">
+	<h2 class="section-title" data-enter>Preguntas frecuentes</h2>
+	<div class="grid gap-2">
+		{
+			questions.map(({ q, a }) => (
+				<details class="card group p-0" data-enter>
+					<summary class="flex items-center justify-between gap-4 rounded-2xl p-4 font-semibold">
+						{q}
+						<Icon
+							name="chevronDown"
+							size={20}
+							class="text-muted-foreground transition-transform duration-200 ease-soft group-open:rotate-180"
+						/>
+					</summary>
+					<p class="answer pr-12 pb-4 pl-4 text-muted-foreground">{a}</p>
+				</details>
+			))
+		}
+	</div>
+</section>

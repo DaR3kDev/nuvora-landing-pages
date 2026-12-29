@@ -1,11 +1,32 @@
 ---
-import Welcome from '../components/Welcome.astro';
+import Features from '../components/Features.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import Install from '../components/Install.astro';
+import News from '../components/News.astro';
+import Privacy from '../components/Privacy.astro';
+import SalarySplit from '../components/SalarySplit.astro';
 import Layout from '../layouts/Layout.astro';
+import { releasesAtBuild } from '../lib/releases-at-build';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const releases = await releasesAtBuild();
 ---
 
-<Layout>
-	<Welcome />
+<Layout
+	title="Nuvora: tus cuentas, gastos y ahorros en pesos colombianos"
+	description="Mira cuánto tienes, en qué se va y cuánto puedes gastar sin tocar lo que guardas. Gratis, en Android y en el navegador, y sin conectarse con tu banco."
+>
+	<Header />
+	<main>
+		<Hero releases={releases} />
+		<HowItWorks />
+		<SalarySplit />
+		<Features />
+		<News releases={releases} />
+		<Privacy />
+		<Install releases={releases} />
+	</main>
+	<Footer />
 </Layout>

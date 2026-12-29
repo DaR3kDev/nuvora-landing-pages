@@ -1,0 +1,30 @@
+---
+import { type SceneName, scenes } from '../lib/scenery';
+
+type Props = { name: SceneName };
+const { name } = Astro.props;
+const { sky, width, height, art, ground } = scenes[name];
+const id = `sky-${name}`;
+---
+
+{/* Solo es un dibujo: el texto de al lado dice lo que significa. */}
+<svg
+	class="scene absolute inset-0 size-full"
+	viewBox={`0 0 ${width} ${height + (ground?.height ?? 0)}`}
+	preserveAspectRatio="xMidYMax slice"
+	aria-hidden="true"
+>
+	<defs>
+		<linearGradient id={id} x1="0" y1="0" x2="0" y2={height} gradientUnits="userSpaceOnUse">
+			<stop offset="0" stop-color={sky[0]}></stop>
+			<stop offset="0.75" stop-color={sky[1]}></stop>
+		</linearGradient>
+	</defs>
+	<rect x="-2000" y="-3000" width="6000" height={height + 3000} fill={`url(#${id})`}></rect>
+	{
+		ground && (
+			<rect x="-2000" y={height - 1} width="6000" height={ground.height + 1} fill={ground.color} />
+		)
+	}
+	<Fragment set:html={art} />
+</svg>

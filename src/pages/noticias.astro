@@ -1,0 +1,9 @@
+---
+import NewsFeed from '../components/NewsFeed';
+import DocLayout from '../layouts/DocLayout.astro';
+import { releasesAtBuild } from '../lib/releases-at-build';
+---
+
+<DocLayout title="Noticias" lead="Lo nuevo en cada versión de Nuvora.">
+	<NewsFeed initial={await releasesAtBuild()} client:load />
+</DocLayout>

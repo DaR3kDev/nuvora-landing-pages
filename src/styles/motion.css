@@ -1,0 +1,289 @@
+/*
+ * Todo depende de `.motion`, que solo está si el dispositivo no reduce el movimiento.
+ * `.once` espera en pausa hasta que su parte de la página se ve (`.seen`).
+ */
+@view-transition {
+	navigation: auto;
+}
+
+.motion .once,
+.motion [data-enter] {
+	animation: rise-in 700ms var(--ease-soft) both paused;
+}
+
+.motion .seen .once,
+.motion [data-enter].seen {
+	animation-play-state: running;
+}
+
+/* Los que llegan juntos entran uno tras otro. */
+.motion [data-enter]:nth-child(2n) {
+	animation-delay: 80ms;
+}
+
+.motion [data-enter]:nth-child(3n) {
+	animation-delay: 160ms;
+}
+
+.motion .enter {
+	animation-delay: 150ms;
+}
+
+.motion .arrive {
+	animation-name: arrive;
+	animation-duration: 1100ms;
+}
+
+.motion .drop {
+	animation-name: drop;
+	animation-delay: 500ms;
+}
+
+.motion .stretch {
+	transform-origin: left;
+	animation-name: grow;
+	animation-duration: 1200ms;
+	animation-delay: 300ms;
+}
+
+/* Los paisajes */
+.motion .rise {
+	animation-name: rise;
+	animation-duration: 2600ms;
+}
+
+.motion .plant {
+	animation-name: plant;
+	animation-duration: 1100ms;
+	animation-timing-function: ease-out;
+}
+
+.motion .fill {
+	animation-name: fill;
+	animation-duration: 1500ms;
+}
+
+.motion .lid {
+	animation-name: lid;
+	animation-duration: 1500ms;
+	animation-timing-function: ease-in-out;
+}
+
+.motion .shut {
+	animation-name: shut;
+	animation-timing-function: linear;
+}
+
+.motion .check {
+	stroke-dasharray: 1;
+	animation-name: check;
+	animation-duration: 350ms;
+}
+
+.motion .drift {
+	animation: drift 60s linear infinite;
+}
+
+.motion .sway {
+	animation: sway 4.8s ease-in-out infinite;
+}
+
+.motion .twinkle {
+	animation: twinkle 3.4s ease-in-out infinite;
+}
+
+.motion .flicker {
+	animation: flicker 1.9s ease-in-out infinite;
+}
+
+.motion [data-watch]:not(.live) :is(.drift, .sway, .twinkle, .flicker) {
+	animation-play-state: paused;
+}
+
+/* El conejo de la fiesta salta al llegar, y cada vez que lo tocan. */
+.motion .seen .party {
+	animation: hop 900ms 500ms ease-in-out;
+}
+
+.motion .seen .party:hover {
+	animation: hop-again 900ms ease-in-out;
+}
+
+@keyframes rise-in {
+	from {
+		opacity: 0;
+		transform: translateY(24px);
+	}
+}
+
+@keyframes arrive {
+	from {
+		opacity: 0;
+		transform: translateY(120px);
+	}
+}
+
+@keyframes drop {
+	from {
+		opacity: 0;
+		transform: translateY(-48px);
+	}
+}
+
+@keyframes grow {
+	from {
+		transform: scaleX(0);
+	}
+}
+
+@keyframes rise {
+	from {
+		transform: translateY(80px);
+	}
+}
+
+@keyframes plant {
+	0% {
+		opacity: 0;
+		transform: translateY(-26px);
+	}
+	20% {
+		opacity: 1;
+		transform: none;
+	}
+	32% {
+		transform: rotate(6deg);
+	}
+	46% {
+		transform: rotate(-4deg);
+	}
+	62% {
+		transform: rotate(2deg);
+	}
+	80% {
+		transform: rotate(-1deg);
+	}
+}
+
+@keyframes fill {
+	from {
+		transform: scaleY(0);
+	}
+}
+
+@keyframes lid {
+	0% {
+		transform: rotate(-14deg);
+	}
+	50% {
+		transform: rotate(-48deg);
+	}
+}
+
+@keyframes shut {
+	0% {
+		transform: rotate(-48deg);
+		animation-timing-function: ease-in;
+	}
+	45% {
+		transform: none;
+		animation-timing-function: ease-out;
+	}
+	65% {
+		transform: rotate(-9deg);
+		animation-timing-function: ease-in;
+	}
+	85% {
+		transform: none;
+	}
+}
+
+@keyframes check {
+	from {
+		stroke-dashoffset: 1;
+		stroke-opacity: 0;
+	}
+}
+
+@keyframes drift {
+	from {
+		transform: translateX(var(--from));
+	}
+	to {
+		transform: translateX(var(--to));
+	}
+}
+
+@keyframes sway {
+	0%,
+	100% {
+		transform: rotate(-1.2deg);
+	}
+	35% {
+		transform: rotate(1.6deg);
+	}
+	60% {
+		transform: rotate(0.2deg);
+	}
+	75% {
+		transform: rotate(0.9deg);
+	}
+}
+
+@keyframes twinkle {
+	50% {
+		opacity: 0.35;
+	}
+}
+
+@keyframes flicker {
+	0%,
+	100% {
+		opacity: 0.8;
+	}
+	30% {
+		opacity: 1;
+	}
+	45% {
+		opacity: 0.65;
+	}
+	70% {
+		opacity: 0.95;
+	}
+}
+
+@keyframes hop {
+	30%,
+	75% {
+		transform: translateY(-12px) rotate(-3deg);
+	}
+	50% {
+		transform: none;
+	}
+}
+
+@keyframes hop-again {
+	30%,
+	75% {
+		transform: translateY(-12px) rotate(3deg);
+	}
+	50% {
+		transform: none;
+	}
+}
+
+@media print {
+	.motion .once,
+	.motion [data-enter] {
+		animation: none;
+	}
+}
+
+/* La versión que llega con la página abierta. */
+.motion .fresh {
+	animation: rise-in 700ms var(--ease-soft);
+}
+
+.motion [open] > .answer {
+	animation: rise-in 300ms var(--ease-soft);
+}

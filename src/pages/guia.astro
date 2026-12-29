@@ -1,0 +1,52 @@
+---
+import Icon from '../components/Icon.astro';
+import { Content, getHeadings } from '../docs/guia.md';
+import DocLayout from '../layouts/DocLayout.astro';
+
+const parts = getHeadings().filter(({ depth }) => depth === 2);
+---
+
+<DocLayout title="Guía de uso" lead="Qué hace cada parte de Nuvora y dónde encontrarla.">
+	<div class="grid items-start gap-8 md:grid-cols-[240px_minmax(0,1fr)] md:gap-16">
+		<details
+			class="index group rounded-2xl bg-popover md:sticky md:top-22 md:max-h-[calc(100svh-104px)] md:overflow-y-auto md:rounded-none md:bg-transparent"
+			open
+		>
+			<summary class="flex items-center justify-between p-4 font-semibold md:hidden">
+				En esta guía
+				<Icon
+					name="chevronDown"
+					size={20}
+					class="text-muted-foreground transition-transform duration-200 group-open:rotate-180"
+				/>
+			</summary>
+			<nav class="grid px-2 pb-2 md:p-0" aria-label="En esta guía">
+				{
+					parts.map(({ slug, text }) => (
+						<a
+							class="rounded-lg px-2 py-3 text-[15px]/5 text-muted-foreground transition-colors duration-150 hover:bg-secondary hover:text-foreground md:px-3 md:py-1.5"
+							href={`#${slug}`}
+						>
+							{text}
+						</a>
+					))
+				}
+			</nav>
+		</details>
+		<article class="doc max-w-[720px]"><Content /></article>
+	</div>
+</DocLayout>
+
+<script>
+	// En pantallas angostas la lista empieza cerrada, para llegar pronto al texto.
+	const index = document.querySelector<HTMLDetailsElement>('.index');
+	const wide = matchMedia('(min-width: 56.25rem)');
+	const fit = () => {
+		if (index) index.open = wide.matches;
+	};
+	fit();
+	wide.addEventListener('change', fit);
+	index?.addEventListener('click', ({ target }) => {
+		if (!wide.matches && target instanceof HTMLAnchorElement) index.open = false;
+	});
+</script>

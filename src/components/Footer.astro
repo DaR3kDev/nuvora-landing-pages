@@ -1,0 +1,16 @@
+---
+const pages = [
+	{ href: '/guia', label: 'Guía de uso' },
+	{ href: '/noticias', label: 'Noticias' },
+	{ href: '/#instalar', label: 'Instalar' },
+];
+---
+
+<footer class="border-t border-border py-8">
+	<div class="wrap flex flex-wrap justify-between gap-x-8 gap-y-4">
+		<p class="text-muted-foreground">Nuvora, código abierto con licencia MIT</p>
+		<nav class="flex flex-wrap gap-6" aria-label="Más sobre Nuvora">
+			{pages.map(({ href, label }) => <a class="underline-offset-4 hover:underline" href={href}>{label}</a>)}
+		</nav>
+	</div>
+</footer>

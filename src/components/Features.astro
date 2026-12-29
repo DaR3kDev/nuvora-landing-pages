@@ -1,0 +1,106 @@
+---
+import { Image } from 'astro:assets';
+import hello from '../assets/rabbit/hello.png';
+import anotar from '../assets/screens/anotar.jpg';
+import comparar from '../assets/screens/comparar.jpg';
+import resumen from '../assets/screens/resumen.jpg';
+import type { IconName } from '../lib/icons';
+import Icon from './Icon.astro';
+import Scene from './Scene.astro';
+
+const screens = [
+	{
+		src: anotar,
+		alt: 'Nuevo movimiento: el valor, «Lo de siempre» y las categorías',
+		title: 'Anotar toma segundos',
+		detail: '«Lo de siempre» llena con un toque el gasto que repites por el mismo valor.',
+	},
+	{
+		src: resumen,
+		alt: 'Resumen del mes: cuánto quedó y en qué se fue',
+		title: 'El mes, en pocas palabras',
+		detail: 'Frases cortas te dicen cuánto te quedó y qué fue lo que más pesó.',
+	},
+	{
+		src: comparar,
+		alt: 'Comparar meses: una barra por cada uno de los últimos seis meses',
+		title: 'Tus últimos seis meses',
+		detail: 'Compáralos y mira qué categorías cambiaron.',
+	},
+];
+
+const features: { icon: IconName; title: string; detail: string }[] = [
+	{ icon: 'creditCard', title: 'Tarjetas de crédito', detail: 'Cuánto pagar, cuándo y cuánto cupo queda, también con cuotas.' },
+	{ icon: 'target', title: 'Presupuestos', detail: 'Un tope al mes para cada categoría, y cuánto puedes gastar por día.' },
+	{ icon: 'users', title: 'Deudas y préstamos', detail: 'Lo que debes y lo que te deben, con cada abono.' },
+	{ icon: 'repeat', title: 'Movimientos que se repiten', detail: 'El arriendo, los servicios o tu salario, creados una sola vez.' },
+	{ icon: 'wifiOff', title: 'Sin conexión', detail: 'En Android anotas sin red, y se envía solo cuando vuelve.' },
+	{ icon: 'fileImport', title: 'Importar movimientos', detail: 'Desde un archivo CSV del banco, de Excel o de otra app.' },
+	{ icon: 'widgets', title: 'Widgets de Android', detail: 'Tu saldo, tus metas o un acceso para anotar, en la pantalla de inicio.' },
+	{ icon: 'flame', title: 'Racha de días', detail: 'Cuántos días seguidos llevas anotando. Los días sin gastos también cuentan.' },
+];
+---
+
+<section class="section wrap" id="funciones">
+	<div class="mb-10 max-w-[620px]" data-enter>
+		<h2 class="section-title">Lo que haces cada día, y lo que ves al final del mes</h2>
+	</div>
+	<ul class="grid gap-x-5 gap-y-10 md:grid-cols-3">
+		{
+			screens.map(({ src, alt, title, detail }) => (
+				<li class="group" data-enter>
+					<div class="mb-5 h-[480px] overflow-hidden rounded-4xl bg-secondary px-8 pt-8">
+						{/* La barra de desplazamiento de las capturas queda por fuera. */}
+						<Image
+							class="mx-auto w-full max-w-[300px] transition-transform duration-300 ease-soft [clip-path:inset(0_1.5%_0_0_round_24px_24px_0_0)] group-hover:-translate-y-2 motion-reduce:transition-none"
+							src={src}
+							alt={alt}
+							quality={90}
+						/>
+					</div>
+					<h3 class="px-2 text-lg/6">{title}</h3>
+					<p class="mt-1 px-2 text-muted-foreground">{detail}</p>
+				</li>
+			))
+		}
+	</ul>
+
+	<div class="my-[clamp(64px,9vw,112px)] grid items-center gap-x-16 gap-y-8 md:grid-cols-[1.1fr_1fr]">
+		<div class="relative h-[340px] overflow-hidden rounded-4xl p-6 md:h-[400px]" data-watch>
+			<Scene name="valley" />
+			<div class="card once drop relative mx-auto flex max-w-[400px] items-center gap-3">
+				<Image class="rounded-[28%]" src={hello} alt="" width={48} height={48} densities={[1, 2]} />
+				<div>
+					<p class="font-semibold">¿Qué gastaste hoy?</p>
+					<p class="text-muted-foreground">Anótalo ahora, mientras lo recuerdas.</p>
+				</div>
+			</div>
+		</div>
+		<div class="grid gap-3 px-2 md:px-0" data-enter>
+			<h2 class="section-title">Un conejo te recuerda anotar</h2>
+			<p class="lead">
+				A la hora que elijas, y si ya anotaste algo, ese día no insiste. También avisa el día antes
+				de un pago y cuando un presupuesto llega al 80 %.
+			</p>
+			<p class="text-muted-foreground">Los avisos nunca muestran valores. Solo en Android.</p>
+		</div>
+	</div>
+
+	<h2 class="mb-6 text-[26px]/8">También lleva</h2>
+	<ul class="card grid gap-x-10 gap-y-7 p-6 md:grid-cols-2">
+		{
+			features.map(({ icon, title, detail }) => (
+				<li class="flex gap-4" data-enter>
+					<Icon name={icon} class="text-muted-foreground" />
+					<div>
+						<h3 class="text-lg/6">{title}</h3>
+						<p class="text-muted-foreground">{detail}</p>
+					</div>
+				</li>
+			))
+		}
+	</ul>
+	<p class="mt-5 px-2">
+		<a class="underline underline-offset-4" href="/guia">Leer la guía completa</a>
+	</p>
+</section>
