@@ -34,7 +34,7 @@ const link = 'inline-flex min-h-11 items-center gap-2 underline-offset-4 hover:u
 			</nav>
 			<div class="flex flex-wrap items-center gap-x-6">
 				<p class="text-muted-foreground">Hecho por Kevin Villegas Pérez</p>
-				{profiles.filter(({ href }) => href).map(({ href, label, icon }) => (
+				{profiles.map(({ href, label, icon }) => (
 					<a class={link} href={href} rel="me"><Icon name={icon} size={20} /> {label}</a>
 				))}
 			</div>

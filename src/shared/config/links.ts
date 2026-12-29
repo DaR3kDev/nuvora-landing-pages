@@ -5,6 +5,5 @@ export const links = {
 	code: 'https://github.com/DaR3kDev/nuvora',
 	issues: 'https://github.com/DaR3kDev/nuvora/issues',
 	github: 'https://github.com/DaR3kDev',
-	/** Mientras esté vacío, no se muestra. */
-	linkedin: '',
+	linkedin: 'https://www.linkedin.com/in/kevin-villegas-666bb61ab/',
 };
