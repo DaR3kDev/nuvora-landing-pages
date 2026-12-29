@@ -37,3 +37,10 @@ Los modelos salen de `blender/nuvora.py`, con Blender 5.3:
 blender --background --factory-startup --python blender/nuvora.py
 bun run models  # los comprime para la web
 ```
+
+## Seguridad
+
+Al compilar, `integrations/csp.mjs` escribe en cada página qué puede cargar: solo lo del propio sitio y las
+versiones de GitHub. `vercel.json` pone las cabeceras que impiden, por ejemplo, mostrar la web dentro de otra.
+Si agregas un servicio externo, súmalo a esa lista o el navegador lo bloquea. En `bun dev` no se aplica:
+pruébalo con `bun run build` y `bun preview`.
